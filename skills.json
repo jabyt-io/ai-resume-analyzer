@@ -1,0 +1,5 @@
+ {
+  "data scientist": ["python", "machine learning", "statistics", "sql", "pandas", "numpy"],
+  "web developer": ["html", "css", "javascript", "react", "node", "api"],
+  "software engineer": ["java", "python", "c++", "data structures", "algorithms"]
+}

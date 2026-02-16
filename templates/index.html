@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>AI Resume Analyzer</h1>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="resume" required><br><br>
+
+    <select name="role">
+        <option value="data scientist">Data Scientist</option>
+        <option value="web developer">Web Developer</option>
+        <option value="software engineer">Software Engineer</option>
+    </select><br><br>
+
+    <button type="submit">Analyze Resume</button>
+</form>
+
+{% if score is defined %}
+    <h2>ATS Score: {{ score }}%</h2>
+
+    <h3>Matched Skills</h3>
+    <ul>
+        {% for s in matched %}
+            <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Missing Skills</h3>
+    <ul>
+        {% for s in missing %}
+            <li>{{ s }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+</body>
+</html>
